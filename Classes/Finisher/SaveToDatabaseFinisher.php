@@ -186,11 +186,11 @@ class SaveToDatabaseFinisher extends \TYPO3\CMS\Form\Domain\Finishers\SaveToData
      * @param array $elementsConfiguration
      * @param string $elementIdentifier
      * @param string $prefix
-     * @return array
+     * @return bool
      */
     private function canValueBeHandled(mixed $elementValue, array $elementsConfiguration, string $elementIdentifier, string $prefix): bool
     {
-        $elementConfig = $elementsConfiguration[$elementIdentifier];
+        $elementConfig = $elementsConfiguration[$elementIdentifier] ?? null;
         if (!isset($elementConfig)) {
             return false;
         }
